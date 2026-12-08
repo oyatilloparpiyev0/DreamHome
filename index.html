@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamHome — Professional Ko'chmas Mulk Platformasi</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- FontAwesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- Leaflet CSS (Xarita uchun) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="logoLink" aria-label="DreamHome bosh sahifa">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney-user"></i></span>
+        <span class="brand-text">Dream<span>Home</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy menyu">
+        <button type="button" class="nav-link active" data-nav="all">Barcha e'lonlar</button>
+        <button type="button" class="nav-link" data-nav="sale">Sotuv</button>
+        <button type="button" class="nav-link" data-nav="rent">Ijara</button>
+        <button type="button" class="nav-link" data-nav="map">Xarita</button>
+        <button type="button" class="nav-link" data-nav="post">E'lon berish</button>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggleBtn"
+          title="Tungi / Kunduzgi rejim"
+          aria-label="Rejimni almashtirish"
+        >
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn badge-btn"
+          id="openFavoritesBtn"
+          title="Sevimli e'lonlar"
+          aria-label="Sevimli e'lonlar"
+        >
+          <i class="fa-solid fa-heart"></i>
+          <span class="badge-count" id="favoritesCount">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="openPostListingBtn">
+          <i class="fa-solid fa-plus"></i>
+          <span>E'lon joylash</span>
+        </button>
+
+        <button type="button" class="btn btn-outline btn-sm" id="openAuthBtn">
+          <i class="fa-regular fa-user"></i>
+          <span id="authBtnLabel">Kirish</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Mobil menyu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO & SEARCH FILTER ================= -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-check"></i>
+          <span>160+ tekshirilgan ko'chmas mulk obyektlari</span>
+        </div>
+        <h1 class="hero-title">
+          Orzuingizdagi <span>uy yoki tijorat obyektini</span> oson toping
+        </h1>
+        <p class="hero-subtitle">
+          Kvartiralar, hovlilar, kottejlar, ofislar, tijorat binolari va yer uchastkalari — sotuv
+          va ijara bo'yicha real xarita, galereya va tezkor bog'lanish bilan.
+        </p>
+
+        <!-- Sotuv / Ijara / Barchasi Tabs -->
+        <div class="deal-tabs" role="tablist" aria-label="Bitim turi">
+          <button type="button" class="deal-tab active" data-deal="all">Barchasi</button>
+          <button type="button" class="deal-tab" data-deal="sale">Sotuv</button>
+          <button type="button" class="deal-tab" data-deal="rent">Ijara</button>
+        </div>
+
+        <!-- Asosiy Filter Paneli -->
+        <form class="search-filter-card" id="filterForm">
+          <div class="filter-grid">
+            <div class="filter-field">
+              <label for="locationInput">
+                <i class="fa-solid fa-location-dot"></i> Hudud bo'yicha qidirish
+              </label>
+              <input
+                type="text"
+                id="locationInput"
+                placeholder="Masalan: Yunusobod, Chilonzor, Samarqand..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-field">
+              <label for="categorySelect">
+                <i class="fa-solid fa-layer-group"></i> Kategoriya
+              </label>
+              <select id="categorySelect">
+                <option value="all">Barcha kategoriyalar</option>
+                <option value="Kvartiralar">Kvartiralar</option>
+                <option value="Hovlilar">Hovlilar</option>
+                <option value="Kottejlar">Kottejlar</option>
+                <option value="Ofislar">Ofislar</option>
+                <option value="Tijorat binolari">Tijorat binolari</option>
+                <option value="Yer uchastkalari">Yer uchastkalari</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="roomsSelect">
+                <i class="fa-solid fa-door-open"></i> Xonalar soni
+              </label>
+              <select id="roomsSelect">
+                <option value="all">Farqi yo'q</option>
+                <option value="1">1 xona</option>
+                <option value="2">2 xona</option>
+                <option value="3">3 xona</option>
+                <option value="4">4 xona</option>
+                <option value="5+">5+ xona</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="minPriceInput">
+                <i class="fa-solid fa-tag"></i> Min narx ($)
+              </label>
+              <input
+                type="number"
+                id="minPriceInput"
+                min="0"
+                step="100"
+                placeholder="0"
+              />
+            </div>
+
+            <div class="filter-field">
+              <label for="maxPriceInput">
+                <i class="fa-solid fa-tags"></i> Maks narx ($)
+              </label>
+              <input
+                type="number"
+                id="maxPriceInput"
+                min="0"
+                step="100"
+                placeholder="500 000"
+              />
+            </div>
+
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-primary" id="applyFilterBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Qidirish</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="resetFilterBtn" title="Filtrni tozalash">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIES BAR ================= -->
+  <section class="categories-section" id="categoriesSection">
+    <div class="container">
+      <div class="categories-header">
+        <h2>Ko'chmas mulk kategoriyalari</h2>
+        <span class="muted-text" id="totalCatalogBadge">Jami: 160 ta e'lon</span>
+      </div>
+
+      <div class="categories-grid" id="categoriesGrid">
+        <button type="button" class="category-pill active" data-category="all">
+          <i class="fa-solid fa-border-all"></i>
+          <span>Barchasi</span>
+          <small class="cat-count" data-count-cat="all">160</small>
+        </button>
+        <button type="button" class="category-pill" data-category="Kvartiralar">
+          <i class="fa-solid fa-building"></i>
+          <span>Kvartiralar</span>
+          <small class="cat-count" data-count-cat="Kvartiralar">0</small>
+        </button>
+        <button type="button" class="category-pill" data-category="Hovlilar">
+          <i class="fa-solid fa-house"></i>
+          <span>Hovlilar</span>
+          <small class="cat-count" data-count-cat="Hovlilar">0</small>
+        </button>
+        <button type="button" class="category-pill" data-category="Kottejlar">
+          <i class="fa-solid fa-house-chimney"></i>
+          <span>Kottejlar</span>
+          <small class="cat-count" data-count-cat="Kottejlar">0</small>
+        </button>
+        <button type="button" class="category-pill" data-category="Ofislar">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Ofislar</span>
+          <small class="cat-count" data-count-cat="Ofislar">0</small>
+        </button>
+        <button type="button" class="category-pill" data-category="Tijorat binolari">
+          <i class="fa-solid fa-store"></i>
+          <span>Tijorat binolari</span>
+          <small class="cat-count" data-count-cat="Tijorat binolari">0</small>
+        </button>
+        <button type="button" class="category-pill" data-category="Yer uchastkalari">
+          <i class="fa-solid fa-vector-square"></i>
+          <span>Yer uchastkalari</span>
+          <small class="cat-count" data-count-cat="Yer uchastkalari">0</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAP SECTION ================= -->
+  <section class="map-section" id="mapSection">
+    <div class="container">
+      <div class="section-topbar">
+        <div>
+          <h2><i class="fa-solid fa-map-location-dot"></i> Xarita orqali uylarni ko'rish</h2>
+          <p class="muted-text">
+            Xaritadagi markerlarni bosing — tanlangan obyektning qisqa kartasi va batafsil ko'rish
+            tugmasi chiqadi.
+          </p>
+        </div>
+        <div class="map-controls-bar">
+          <button type="button" class="btn btn-outline btn-sm" id="centerMapBtn">
+            <i class="fa-solid fa-crosshairs"></i>
+            <span>Toshkent markazi</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="toggleMapCollapseBtn">
+            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            <span>Xaritani yashirish / ochish</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="map-wrapper" id="mapWrapper">
+        <div id="propertyMap" class="leaflet-map-box"></div>
+        <div class="map-selected-card hidden" id="mapSelectedCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LISTINGS SECTION ================= -->
+  <main class="listings-section" id="listingsSection">
+    <div class="container">
+      <div class="listings-toolbar">
+        <div class="results-info">
+          <h2 id="listingsHeading">Barcha e'lonlar</h2>
+          <span class="results-pill" id="resultsCountBadge">0 ta natija topildi</span>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="sort-box">
+            <label for="sortSelect"><i class="fa-solid fa-arrow-down-wide-short"></i> Saralash:</label>
+            <select id="sortSelect">
+              <option value="featured">Tavsiya etilgan</option>
+              <option value="price-asc">Narx: arzonidan qimmatiga</option>
+              <option value="price-desc">Narx: qimmatidan arzoniga</option>
+              <option value="area-desc">Maydon: kattasidan kichigiga</option>
+              <option value="newest">Eng yangilari</option>
+            </select>
+          </div>
+
+          <div class="view-switch" role="group" aria-label="Ko'rinish turi">
+            <button
+              type="button"
+              class="view-btn active"
+              id="gridViewBtn"
+              title="Katak ko'rinishi"
+              aria-label="Katak ko'rinishi"
+            >
+              <i class="fa-solid fa-grip"></i>
+            </button>
+            <button
+              type="button"
+              class="view-btn"
+              id="listViewBtn"
+              title="Ro'yxat ko'rinishi"
+              aria-label="Ro'yxat ko'rinishi"
+            >
+              <i class="fa-solid fa-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faol filtr chiplari -->
+      <div class="active-filters-bar hidden" id="activeFiltersBar"></div>
+
+      <!-- E'lonlar ro'yxati -->
+      <div class="properties-grid" id="propertiesGrid"></div>
+
+      <!-- Bo'sh holat -->
+      <div class="empty-state hidden" id="emptyState">
+        <i class="fa-regular fa-face-frown-open"></i>
+        <h3>Mos e'lonlar topilmadi</h3>
+        <p>Qidiruv so'rovi yoki narx/xona filtrlarini o'zgartirib ko'ring.</p>
+        <button type="button" class="btn btn-primary" id="emptyResetBtn">
+          Barcha filtrlarni tozalash
+        </button>
+      </div>
+
+      <!-- Sahifalash (Pagination) -->
+      <div class="pagination-bar" id="paginationBar"></div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand-logo">
+          <span class="brand-icon"><i class="fa-solid fa-house-chimney-user"></i></span>
+          <span class="brand-text">Dream<span>Home</span></span>
+        </a>
+        <p>
+          O'zbekiston bo'ylab ishonchli ko'chmas mulk platformasi. Kvartiralar, hovlilar,
+          kottejlar, ofislar, tijorat binolari va yer uchastkalari.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategoriyalar</h4>
+        <ul>
+          <li><a href="#listingsSection" data-footer-cat="Kvartiralar">Kvartiralar</a></li>
+          <li><a href="#listingsSection" data-footer-cat="Hovlilar">Hovlilar</a></li>
+          <li><a href="#listingsSection" data-footer-cat="Kottejlar">Kottejlar</a></li>
+          <li><a href="#listingsSection" data-footer-cat="Ofislar">Ofislar</a></li>
+          <li><a href="#listingsSection" data-footer-cat="Tijorat binolari">Tijorat binolari</a></li>
+          <li><a href="#listingsSection" data-footer-cat="Yer uchastkalari">Yer uchastkalari</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platforma</h4>
+        <ul>
+          <li><a href="#mapSection">Xarita orqali ko'rish</a></li>
+          <li><a href="#" id="footerPostBtn">E'lon joylashtirish</a></li>
+          <li><a href="#" id="footerFavBtn">Sevimlilar</a></li>
+          <li><a href="#" id="footerAuthBtn">Ro'yxatdan o'tish</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Aloqa</h4>
+        <p class="footer-contact"><i class="fa-solid fa-phone"></i> +998 90 123 45 67</p>
+        <p class="footer-contact"><i class="fa-solid fa-envelope"></i> info@dreamhome.uz</p>
+        <p class="footer-contact"><i class="fa-solid fa-location-dot"></i> Toshkent sh., Amir Temur shoh ko'chasi, 108</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 DreamHome Ko'chmas Mulk Platformasi. Barcha huquqlar himoyalangan.</span>
+    </div>
+  </footer>
+
+  <!-- ================= PROPERTY DETAIL & GALLERY MODAL ================= -->
+  <div class="modal-backdrop hidden" id="propertyModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close-btn" id="closePropertyModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="propertyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Galereyani yopish">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Oldingi rasm">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="Obyekt rasmi" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Keyingi rasm">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- ================= POST LISTING MODAL ================= -->
+  <div class="modal-backdrop hidden" id="postModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close-btn" id="closePostModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header-block">
+        <h3><i class="fa-solid fa-circle-plus"></i> Yangi e'lon joylashtirish</h3>
+        <p class="muted-text">E'loningiz darhol katalog va xaritaga qo'shiladi.</p>
+      </div>
+
+      <form id="postListingForm" class="modal-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="postTitle">E'lon sarlavhasi *</label>
+            <input type="text" id="postTitle" required placeholder="Masalan: Yunusobodda 3 xonali lyuks kvartira" />
+          </div>
+          <div class="form-group">
+            <label for="postDealType">Bitim turi *</label>
+            <select id="postDealType" required>
+              <option value="sale">Sotuv</option>
+              <option value="rent">Ijara</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="postCategory">Kategoriya *</label>
+            <select id="postCategory" required>
+              <option value="Kvartiralar">Kvartiralar</option>
+              <option value="Hovlilar">Hovlilar</option>
+              <option value="Kottejlar">Kottejlar</option>
+              <option value="Ofislar">Ofislar</option>
+              <option value="Tijorat binolari">Tijorat binolari</option>
+              <option value="Yer uchastkalari">Yer uchastkalari</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="postPrice">Narx ($) *</label>
+            <input type="number" id="postPrice" min="50" required placeholder="85000" />
+          </div>
+
+          <div class="form-group">
+            <label for="postRooms">Xonalar soni</label>
+            <input type="number" id="postRooms" min="0" max="30" value="3" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="postArea">Maydon (m²) *</label>
+            <input type="number" id="postArea" min="10" required placeholder="95" />
+          </div>
+          <div class="form-group">
+            <label for="postLocation">Hudud / Manzil *</label>
+            <input type="text" id="postLocation" required placeholder="Toshkent, Yunusobod 12-kvartal" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="postOwnerName">Uy egasi ismi *</label>
+            <input type="text" id="postOwnerName" required placeholder="Azizbek Karimov" />
+          </div>
+          <div class="form-group">
+            <label for="postOwnerPhone">Telefon raqami *</label>
+            <input type="tel" id="postOwnerPhone" required placeholder="+998 90 987 65 43" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="postImageUrl">Asosiy rasm havolasi (ixtiyoriy)</label>
+          <input type="url" id="postImageUrl" placeholder="https://images.unsplash.com/..." />
+        </div>
+
+        <div class="form-group">
+          <label for="postDescription">Tavsif *</label>
+          <textarea
+            id="postDescription"
+            rows="3"
+            required
+            placeholder="Ta'mir holati, yaqin infratuzilma, qulayliklar haqida yozing..."
+          ></textarea>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-ghost" id="cancelPostBtn">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-check"></i> E'lonni chop etish
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= FAVORITES MODAL ================= -->
+  <div class="modal-backdrop hidden" id="favoritesModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close-btn" id="closeFavoritesModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header-block">
+        <h3><i class="fa-solid fa-heart"></i> Sevimli e'lonlar</h3>
+        <p class="muted-text">Saqlab qo'yilgan obyektlaringiz ro'yxati.</p>
+      </div>
+      <div id="favoritesModalBody" class="favorites-list"></div>
+    </div>
+  </div>
+
+  <!-- ================= AUTH MODAL ================= -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close-btn" id="closeAuthModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= CONTACT OWNER MODAL ================= -->
+  <div class="modal-backdrop hidden" id="contactModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close-btn" id="closeContactModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header-block">
+        <h3><i class="fa-solid fa-phone-volume"></i> Uy egasi bilan bog'lanish</h3>
+        <p class="muted-text" id="contactPropertyTitle"></p>
+      </div>
+
+      <div class="owner-info-card" id="ownerInfoCard"></div>
+
+      <form id="contactOwnerForm" class="modal-form">
+        <div class="form-group">
+          <label for="senderNameInput">Ismingiz *</label>
+          <input type="text" id="senderNameInput" required placeholder="Ismingizni kiriting" />
+        </div>
+        <div class="form-group">
+          <label for="senderPhoneInput">Telefon raqamingiz *</label>
+          <input type="tel" id="senderPhoneInput" required placeholder="+998 90 111 22 33" />
+        </div>
+        <div class="form-group">
+          <label for="senderMessageInput">Xabar *</label>
+          <textarea
+            id="senderMessageInput"
+            rows="3"
+            required
+            placeholder="Obyektni ko'rish vaqti yoki narx bo'yicha savolingiz..."
+          ></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-paper-plane"></i> Xabar yuborish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Leaflet JS & Modular App Script -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>

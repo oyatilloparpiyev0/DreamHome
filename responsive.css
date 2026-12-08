@@ -1,0 +1,161 @@
+/* ================= TABLET LANDSCAPE (<= 1120px) ================= */
+@media (max-width: 1120px) {
+  .filter-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filter-actions {
+    grid-column: span 3;
+    justify-content: flex-end;
+  }
+
+  .properties-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= TABLET PORTRAIT (<= 860px) ================= */
+@media (max-width: 860px) {
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    flex-direction: column;
+    padding: 12px 20px 18px;
+    box-shadow: var(--shadow-md);
+    z-index: 899;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav .nav-link {
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .properties-grid.list-mode .property-card {
+    flex-direction: column;
+  }
+
+  .properties-grid.list-mode .card-media {
+    width: 100%;
+    height: 220px;
+  }
+
+  .detail-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= MOBILE (<= 600px) ================= */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .header-inner {
+    height: 66px;
+  }
+
+  .brand-text {
+    font-size: 1.15rem;
+  }
+
+  #openPostListingBtn span {
+    display: none;
+  }
+
+  #openPostListingBtn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+
+  .hero-section {
+    padding: 36px 0 44px;
+  }
+
+  .hero-title {
+    font-size: 1.65rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    grid-column: span 1;
+    justify-content: stretch;
+  }
+
+  .filter-actions .btn-primary {
+    flex: 1;
+  }
+
+  .properties-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .section-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .leaflet-map-box {
+    height: 340px;
+  }
+
+  .form-row-2,
+  .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-main-wrap {
+    height: 240px;
+  }
+
+  .gallery-thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .modal-dialog {
+    padding: 20px 16px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .lightbox-nav.prev { left: 10px; }
+  .lightbox-nav.next { right: 10px; }
+}
